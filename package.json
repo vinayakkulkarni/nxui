@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "@cf-wasm/og": "^0.5.0",
-    "@iconify-json/lucide": "^1.2.158",
+    "@iconify-json/lucide": "^1.2.160",
     "@iconify-json/simple-icons": "^1.2.103",
     "@nuxt/content": "^3.17.0",
     "@nuxt/icon": "^2.6.3",
