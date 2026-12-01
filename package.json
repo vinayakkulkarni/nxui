@@ -57,7 +57,7 @@
     "ogl": "^1.0.11",
     "opentype.js": "^2.0.0",
     "postprocessing": "^6.39.6",
-    "reka-ui": "^2.11.0",
+    "reka-ui": "^2.12.0",
     "shadcn-nuxt": "^2.9.0",
     "shiki": "^4.6.0",
     "tailwind-merge": "^3.7.1",
