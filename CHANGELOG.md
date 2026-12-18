@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.1.3](https://github.com/vinayakkulkarni/nxui/compare/nxui-v0.1.2...nxui-v0.1.3) (2026-12-18)
+
+
+### Bug Fixes
+
+* **components:** clear the doctor findings in card-swap and orbit-card-stack ([cf7cf23](https://github.com/vinayakkulkarni/nxui/commit/cf7cf236e46b3e3c9bad00bca11a0d46e56c38cc))
+* **components:** clear the text floor and doctor findings in three registry components ([9bd1184](https://github.com/vinayakkulkarni/nxui/commit/9bd1184e9e2a27ddd7ea2e5d738d9af70f502398))
+* **deps:** match @commitlint/cli to config-conventional 21.3.0 ([c59a69d](https://github.com/vinayakkulkarni/nxui/commit/c59a69da0ca05410345c401d565f910340d29326))
+* **sticky-scroll-cards:** keep the caption and the hint at 12 px or more ([a9c256e](https://github.com/vinayakkulkarni/nxui/commit/a9c256e9e06f27782029c5e931d851732bce4ced))
+* **sticky-scroll-cards:** use a brand colour token and a stable range prop ([92e9056](https://github.com/vinayakkulkarni/nxui/commit/92e9056dca627da067e69827b55bbeb05087baac))
+
+
+### Miscellaneous
+
+* **sticky-scroll-cards:** commit through the fixed commit-msg hook ([a1f8cef](https://github.com/vinayakkulkarni/nxui/commit/a1f8cefc996cd874b81c19c6ca44fc18b450941b))
+
 ## [0.1.2](https://github.com/vinayakkulkarni/nxui/compare/nxui-v0.1.1...nxui-v0.1.2) (2026-11-22)
 
 
