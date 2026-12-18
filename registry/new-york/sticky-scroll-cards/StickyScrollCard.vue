@@ -46,7 +46,7 @@
       <!-- Caption -->
       <div class="flex h-11 items-center justify-center px-4">
         <p
-          class="text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-400"
+          class="text-xs font-medium uppercase tracking-[0.18em] text-neutral-400"
         >
           {{ title }}
         </p>
