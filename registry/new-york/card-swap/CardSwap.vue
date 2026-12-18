@@ -82,9 +82,26 @@
 
   function cardList(): CardSwapEntry[] {
     const custom = slots.default ? flatten(slots.default()) : [];
-    if (custom.length) return custom.map((node) => ({ node }));
+    if (custom.length) {
+      return custom.map((node, index) => ({
+        node,
+        key:
+          node.key === null || node.key === undefined
+            ? `slot-${index}`
+            : String(node.key),
+      }));
+    }
     const list = props.items.length ? props.items : CARD_SWAP_DEFAULT_ITEMS;
-    return list.map((item) => ({ item }));
+    const seen = new Map<string, number>();
+    return list.map((item) => {
+      const base = `${item.title ?? ''}|${item.icon ?? ''}|${item.image ?? ''}`;
+      const count = seen.get(base) ?? 0;
+      seen.set(base, count + 1);
+      return {
+        item,
+        key: count === 0 ? `item-${base}` : `item-${base}#${count}`,
+      };
+    });
   }
 
   const count = computed(() =>
@@ -267,7 +284,7 @@
     <div ref="stageRef" class="card-swap-stage">
       <div
         v-for="(card, index) in cardList()"
-        :key="index"
+        :key="card.key"
         class="card-swap-slot"
         :data-swap-index="index"
       >

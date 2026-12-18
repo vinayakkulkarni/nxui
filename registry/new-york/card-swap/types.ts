@@ -101,4 +101,5 @@ export interface CardSwapExpose {
 export interface CardSwapEntry {
   node?: VNode;
   item?: CardSwapItem;
+  key: string;
 }
