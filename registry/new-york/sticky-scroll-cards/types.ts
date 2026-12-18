@@ -5,6 +5,8 @@ export interface StickyScrollCardItem {
   src: string;
 }
 
+export type StickyScrollCardRange = [number, number];
+
 export interface StickyScrollCardsProps {
   cards?: StickyScrollCardItem[];
   hint?: string;

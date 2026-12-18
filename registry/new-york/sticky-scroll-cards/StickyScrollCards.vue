@@ -3,7 +3,11 @@
   import { useScroll } from 'motion-v';
   import { cn } from '~/lib/utils';
   import StickyScrollCard from './StickyScrollCard.vue';
-  import type { StickyScrollCardItem, StickyScrollCardsProps } from './types';
+  import type {
+    StickyScrollCardItem,
+    StickyScrollCardRange,
+    StickyScrollCardsProps,
+  } from './types';
 
   const props = withDefaults(defineProps<StickyScrollCardsProps>(), {
     cards: () => [],
@@ -37,6 +41,17 @@
 
   const cards = computed(() =>
     props.cards.length > 0 ? props.cards : defaultCards,
+  );
+
+  const cardViews = computed(() =>
+    cards.value.map((card, i) => {
+      const range: StickyScrollCardRange = [i * 0.25, 1];
+      return {
+        card,
+        range,
+        targetScale: Math.max(0.5, 1 - (cards.value.length - i - 1) * 0.1),
+      };
+    }),
   );
 
   const containerRef = ref<HTMLDivElement | null>(null);
@@ -91,14 +106,14 @@
     </div>
 
     <StickyScrollCard
-      v-for="(card, i) in cards"
+      v-for="(view, i) in cardViews"
       :key="`card_${i}`"
       :i="i"
-      :title="card.title"
-      :src="card.src"
+      :title="view.card.title"
+      :src="view.card.src"
       :progress="scrollYProgress"
-      :range="[i * 0.25, 1]"
-      :target-scale="Math.max(0.5, 1 - (cards.length - i - 1) * 0.1)"
+      :range="view.range"
+      :target-scale="view.targetScale"
     />
   </div>
 </template>

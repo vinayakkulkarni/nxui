@@ -46,7 +46,7 @@
       <!-- Caption -->
       <div class="flex h-11 items-center justify-center px-4">
         <p
-          class="text-xs font-medium uppercase tracking-[0.18em] text-neutral-400"
+          class="sticky-card-caption text-xs font-medium uppercase tracking-[0.18em]"
         >
           {{ title }}
         </p>
@@ -54,3 +54,9 @@
     </motion.div>
   </div>
 </template>
+
+<style scoped>
+  .sticky-card-caption {
+    color: oklch(0.708 0 0);
+  }
+</style>
