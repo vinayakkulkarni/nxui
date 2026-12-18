@@ -206,8 +206,7 @@
         :key="`${item.name}-${index}`"
         :class="
           cn(
-            'absolute left-1/2 top-1/2 w-[min(78vw,21rem)] origin-bottom cursor-pointer rounded-[1.9rem] border border-black/10 bg-[#e9e6df] p-4 text-[#141414] outline-none',
-            'focus-visible:ring-2 focus-visible:ring-zinc-950/20 focus-visible:ring-offset-2 focus-visible:ring-offset-white',
+            'orbit-card absolute left-1/2 top-1/2 w-[min(78vw,21rem)] origin-bottom cursor-pointer rounded-[1.9rem] border border-black/10 p-4 outline-none',
             props.cardClass,
           )
         "
@@ -229,7 +228,7 @@
         <div class="relative">
           <OrbitCardStackPortrait :item="item" />
           <div
-            class="absolute right-3 top-3 flex size-11 items-center justify-center rounded-full bg-zinc-950 text-white shadow-lg shadow-black/20"
+            class="orbit-ink-fill absolute right-3 top-3 flex size-11 items-center justify-center rounded-full text-white shadow-lg shadow-black/20"
           >
             <Icon name="lucide:arrow-up-right" class="size-4" />
           </div>
@@ -237,24 +236,24 @@
         <div class="px-2 pb-2 pt-6">
           <div>
             <p
-              class="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-zinc-500"
+              class="orbit-muted text-xs font-semibold uppercase tracking-[0.18em]"
             >
               {{ item.role }}
             </p>
             <h3
-              class="mt-2 text-[2rem] font-semibold leading-none tracking-[-0.04em] text-zinc-950"
+              class="orbit-name mt-2 text-[2rem] font-semibold leading-none tracking-[-0.04em]"
             >
               {{ item.name }}
             </h3>
           </div>
           <p
-            class="mt-4 max-w-68 text-[0.98rem] font-medium leading-[1.42] tracking-[-0.01em] text-zinc-700"
+            class="orbit-copy mt-4 max-w-68 text-[0.98rem] font-medium leading-[1.42] tracking-[-0.01em]"
           >
             {{ item.description }}
           </p>
           <div class="mt-5 border-t border-black/10 pt-4">
             <span
-              class="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-zinc-500"
+              class="orbit-muted text-xs font-bold uppercase tracking-[0.2em]"
             >
               {{ item.stat ?? 'Profile' }}
             </span>
@@ -264,3 +263,32 @@
     </div>
   </div>
 </template>
+
+<style scoped>
+  .orbit-card {
+    background-color: #e9e6df;
+    color: #141414;
+  }
+
+  .orbit-card:focus-visible {
+    box-shadow:
+      0 0 0 2px #fff,
+      0 0 0 4px oklch(14.1% 0.005 285.823 / 0.2);
+  }
+
+  .orbit-ink-fill {
+    background-color: oklch(14.1% 0.005 285.823);
+  }
+
+  .orbit-name {
+    color: oklch(14.1% 0.005 285.823);
+  }
+
+  .orbit-muted {
+    color: oklch(55.2% 0.016 285.938);
+  }
+
+  .orbit-copy {
+    color: oklch(37% 0.013 285.805);
+  }
+</style>
