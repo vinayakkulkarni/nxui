@@ -224,7 +224,7 @@ const COMPONENTS: Record<
   'command-menu': {
     title: 'Command Menu',
     description: 'A spotlight-style command palette with keyboard shortcuts.',
-    deps: ['@vueuse/core', 'motion-v'],
+    deps: ['@vueuse/core', 'motion-v', 'reka-ui'],
   },
   'flight-status-card': {
     title: 'Flight Status Card',
