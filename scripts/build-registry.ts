@@ -224,7 +224,7 @@ const COMPONENTS: Record<
   'command-menu': {
     title: 'Command Menu',
     description: 'A spotlight-style command palette with keyboard shortcuts.',
-    deps: ['@vueuse/core', 'motion-v'],
+    deps: ['@vueuse/core', 'motion-v', 'reka-ui'],
   },
   'flight-status-card': {
     title: 'Flight Status Card',
@@ -1705,7 +1705,7 @@ const COMPONENTS: Record<
     title: 'Glide Select',
     description:
       'Select chip whose menu pops from its corner and whose highlight glides between rows.',
-    deps: ['@vueuse/core'],
+    deps: ['@vueuse/core', 'reka-ui'],
   },
   'hold-button': {
     title: 'Hold Button',

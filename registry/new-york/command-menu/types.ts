@@ -9,6 +9,8 @@ export interface CommandItem {
 export interface CommandMenuItem {
   id: string;
   title: string;
+  /** A second line under the title. A row without one shows one line. */
+  description?: string;
   icon?: string;
   onSelect?: () => void;
 }
