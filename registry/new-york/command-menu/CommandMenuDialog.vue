@@ -16,12 +16,15 @@
       placeholder?: string;
       emptyMessage?: string;
       brandName?: string;
+      /** Show the name in the footer. It still names the dialog when hidden. */
+      showBrand?: boolean;
       class?: string;
     }>(),
     {
       placeholder: 'Search...',
       emptyMessage: 'No results found',
       brandName: 'Command Menu',
+      showBrand: true,
       class: '',
     },
   );
@@ -174,7 +177,7 @@
                   v-model="query"
                   :placeholder="placeholder"
                   :aria-label="placeholder"
-                  class="flex-1 bg-transparent text-base font-normal text-foreground outline-none placeholder:text-muted-foreground"
+                  class="min-w-0 flex-1 rounded-md bg-transparent px-3 py-1 text-base font-normal text-foreground outline-none placeholder:text-muted-foreground"
                 />
                 <component
                   :is="motion.button"
@@ -186,7 +189,7 @@
                   >Clear</component
                 >
                 <kbd
-                  class="hidden sm:inline-flex h-6 items-center gap-1 rounded-md border bg-muted/50 px-2 font-mono text-[10px] font-medium text-muted-foreground"
+                  class="hidden sm:inline-flex pointer-coarse:hidden h-6 items-center gap-1 rounded-md border bg-muted/50 px-2 font-mono text-[10px] font-medium text-muted-foreground"
                   >ESC</kbd
                 >
               </div>
@@ -247,9 +250,11 @@
                       <span class="font-medium text-foreground">{{
                         item.title
                       }}</span
-                      ><span class="text-xs text-muted-foreground">{{
-                        group.title
-                      }}</span>
+                      ><span
+                        v-if="item.description"
+                        class="text-xs text-muted-foreground"
+                        >{{ item.description }}</span
+                      >
                     </div>
                     <Icon
                       name="lucide:arrow-right"
@@ -264,10 +269,15 @@
                 </div>
               </div>
               <div
-                class="flex items-center justify-between border-t border-border bg-muted/50 px-4 py-2.5"
+                :class="
+                  cn(
+                    'flex items-center justify-between border-t border-border bg-muted/50 px-4 py-2.5',
+                    !showBrand && 'pointer-coarse:hidden',
+                  )
+                "
               >
                 <div
-                  class="flex items-center gap-4 text-xs text-muted-foreground"
+                  class="flex items-center gap-4 text-xs text-muted-foreground pointer-coarse:hidden"
                 >
                   <span class="flex items-center gap-1.5"
                     ><kbd
@@ -284,9 +294,11 @@
                     Select</span
                   >
                 </div>
-                <span class="text-xs text-muted-foreground/40">{{
-                  brandName
-                }}</span>
+                <span
+                  v-if="showBrand"
+                  class="text-xs text-muted-foreground/40"
+                  >{{ brandName }}</span
+                >
               </div>
             </div>
           </component>
