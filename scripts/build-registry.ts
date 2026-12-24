@@ -1705,7 +1705,7 @@ const COMPONENTS: Record<
     title: 'Glide Select',
     description:
       'Select chip whose menu pops from its corner and whose highlight glides between rows.',
-    deps: ['@vueuse/core'],
+    deps: ['@vueuse/core', 'reka-ui'],
   },
   'hold-button': {
     title: 'Hold Button',

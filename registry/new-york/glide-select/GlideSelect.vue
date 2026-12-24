@@ -8,6 +8,7 @@
     watch,
   } from 'vue';
   import { useEventListener } from '@vueuse/core';
+  import { useBodyScrollLock } from 'reka-ui';
   import type {
     GlideSelectOption,
     GlideSelectPhase,
@@ -64,6 +65,7 @@
   });
 
   const phase = ref<GlideSelectPhase>('closed');
+  const scrolls = ref(false);
   const active = ref<number | null>(null);
   const side = ref<GlideSelectPlacement>(props.placement);
 
@@ -101,16 +103,24 @@
     '--gs-origin': origin.value,
   }));
 
-  function resolveSide(rect: DOMRect, need: number): GlideSelectPlacement {
-    if (
-      props.placement === 'bottom' &&
-      rect.bottom + need > window.innerHeight
-    ) {
-      return 'top';
-    }
-    if (props.placement === 'top' && rect.top - need < 0) return 'bottom';
-    return props.placement;
+  // The side asked for when the menu fits there, else the other; when it fits
+  // on neither, the one with more room, where the menu scrolls.
+  function resolveSide(rect: DOMRect, need: number) {
+    const space = { top: rect.top, bottom: window.innerHeight - rect.bottom };
+    const want = props.placement === 'top' ? 'top' : 'bottom';
+    const other = want === 'top' ? 'bottom' : 'top';
+    const flip =
+      need > space[want] &&
+      (need <= space[other] || space[other] > space[want]);
+    const pick: GlideSelectPlacement = flip ? other : want;
+    return { pick, room: space[pick] };
   }
+
+  // The page behind an open list stays still, as with a native select.
+  const locked = useBodyScrollLock(false);
+  watch(phase, (p) => {
+    locked.value = p === 'open';
+  });
 
   watch(
     phase,
@@ -119,10 +129,17 @@
       const el = menuRef.value;
       const root = rootRef.value;
       if (!el || !root) return;
-      side.value = resolveSide(
+      el.style.maxHeight = '';
+      const full = el.offsetHeight;
+      const { pick, room } = resolveSide(
         root.getBoundingClientRect(),
-        el.offsetHeight + MENU_GAP,
+        full + MENU_GAP,
       );
+      side.value = pick;
+      const max = Math.max(room - MENU_GAP - 8, step.value * 3);
+      scrolls.value = full > max;
+      if (scrolls.value) el.style.maxHeight = `${max}px`;
+      el.scrollTop = Math.max(0, selected.value) * step.value;
       el.style.transitionDuration = instant ? '0ms' : '';
       el.dataset.state = 'closed';
       void el.offsetHeight;
@@ -153,6 +170,16 @@
       pill.style.transform = `translateY(${a * s}px)`;
       pill.style.opacity = '1';
       instant = false;
+      // A row reached by key or type-ahead is brought into a scrolling list.
+      const menu = menuRef.value;
+      if (menu && scrolls.value) {
+        const top = a * s;
+        const end = top + s + PAD * 2;
+        if (top < menu.scrollTop) menu.scrollTop = top;
+        else if (end > menu.scrollTop + menu.clientHeight) {
+          menu.scrollTop = end - menu.clientHeight;
+        }
+      }
     },
     { flush: 'post' },
   );
@@ -200,6 +227,9 @@
 
   function handleTriggerPointerDown(e: PointerEvent) {
     if (e.button !== 0 || props.disabled) return;
+    // Safari takes the focus away again on mousedown; Escape and the arrows
+    // need it to stay on the trigger.
+    e.preventDefault();
     triggerRef.value?.focus({ preventScroll: true, focusVisible: false });
     if (phase.value === 'open') close('pop');
     else open(false);
@@ -238,14 +268,30 @@
     }
   }
 
+  // A press outside closes the list. A finger closes it only with a tap: a
+  // swipe beside the list leaves it open, so the page under it stays locked.
+  let outside: { id: number; x: number; y: number } | null = null;
   useEventListener(
     'pointerdown',
     (e: PointerEvent) => {
       if (phase.value === 'closed') return;
       const root = rootRef.value;
-      if (root && e.target instanceof Node && !root.contains(e.target)) {
+      if (!root || !(e.target instanceof Node) || root.contains(e.target))
+        return;
+      if (e.pointerType === 'touch') {
+        outside = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      } else close('pop');
+    },
+    { capture: true },
+  );
+  useEventListener(
+    'pointerup',
+    (e: PointerEvent) => {
+      if (outside?.id !== e.pointerId) return;
+      if (Math.hypot(e.clientX - outside.x, e.clientY - outside.y) < 10) {
         close('pop');
       }
+      outside = null;
     },
     { capture: true },
   );
@@ -355,6 +401,7 @@
       class="glide-select__menu"
       data-state="open"
       :data-side="side"
+      :data-scrolls="scrolls ? '' : undefined"
       :data-align="align"
     >
       <div
@@ -529,6 +576,22 @@
 
   .glide-select__menu[data-align='right'] {
     right: 0;
+  }
+
+  /* The page takes no pointer while locked: this control still does. */
+  .glide-select__trigger[aria-expanded='true'],
+  .glide-select__menu[data-state='open'] {
+    pointer-events: auto;
+  }
+
+  .glide-select__menu {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* A list taller than the screen is scrolled by a finger, not scrubbed. */
+  .glide-select__menu[data-scrolls] .glide-select__list {
+    touch-action: pan-y;
   }
 
   .glide-select__list {
